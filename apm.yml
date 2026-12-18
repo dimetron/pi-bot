@@ -1,0 +1,53 @@
+name: pi-bot
+version: 0.1.0
+description: Agent skills for spec-first development of pi-bot (see AGENTS.md §9)
+author: Dmytro Rashko
+# Agent platforms to deploy skills to. AGENTS.md is read by both.
+targets:
+- claude
+- codex
+# Pinned to a tag where the repo has one, else to a commit (станом на 11/2026).
+# Bump with `apm outdated` + `apm update`, then commit apm.yml and apm.lock.yaml together.
+dependencies:
+  apm:
+  # EGM: brainstorm -> draft -> fresh-eyes review -> resolve, plus drift report against code.
+  # Whole package, because its skills read the reviewer agents and resources/ it ships.
+  - google/elephant-goldfish-model#v0.1.1
+
+  # Superpowers: plan, execute, verify.
+  - obra/superpowers/skills/brainstorming#v7.0.2
+  - obra/superpowers/skills/writing-plans#v7.0.2
+  - obra/superpowers/skills/executing-plans#v7.0.2
+  - obra/superpowers/skills/subagent-driven-development#v7.0.2
+  - obra/superpowers/skills/test-driven-development#v7.0.2
+  - obra/superpowers/skills/systematic-debugging#v7.0.2
+  - obra/superpowers/skills/verification-before-completion#v7.0.2
+  - obra/superpowers/skills/requesting-code-review#v7.0.2
+  - obra/superpowers/skills/receiving-code-review#v7.0.2
+
+  # pstack (cursor/plugins has no tags): design pressure-testing and writing.
+  - cursor/plugins/pstack/skills/architect#3dbd22ff12742fb28c9700b9760baa29ed41dc13
+  - cursor/plugins/pstack/skills/interrogate#3dbd22ff12742fb28c9700b9760baa29ed41dc13
+  - cursor/plugins/pstack/skills/sharpen#3dbd22ff12742fb28c9700b9760baa29ed41dc13
+  - cursor/plugins/pstack/skills/blast-radius#3dbd22ff12742fb28c9700b9760baa29ed41dc13
+  - cursor/plugins/pstack/skills/technical-writing#3dbd22ff12742fb28c9700b9760baa29ed41dc13
+  - cursor/plugins/pstack/skills/show-me-your-work#3dbd22ff12742fb28c9700b9760baa29ed41dc13
+  - cursor/plugins/pstack/skills/principle-model-the-domain#3dbd22ff12742fb28c9700b9760baa29ed41dc13
+  - cursor/plugins/pstack/skills/principle-sequence-verifiable-units#3dbd22ff12742fb28c9700b9760baa29ed41dc13
+  - cursor/plugins/pstack/skills/principle-prove-it-works#3dbd22ff12742fb28c9700b9760baa29ed41dc13
+
+  # Matt Pocock: spec from conversation, tickets from spec, grilling against docs.
+  - mattpocock/skills/skills/engineering/to-spec#v1.3.2
+  - mattpocock/skills/skills/engineering/to-tickets#v1.3.2
+  - mattpocock/skills/skills/engineering/grill-with-docs#v1.3.2
+  - mattpocock/skills/skills/engineering/domain-modeling#v1.3.2
+  - mattpocock/skills/skills/engineering/implement-spec#v1.3.2
+
+  # Addy Osmani: spec-driven development, ADRs, task breakdown, incremental slices.
+  - addyosmani/agent-skills/skills/spec-driven-development#0.6.16
+  - addyosmani/agent-skills/skills/documentation-and-adrs#0.6.16
+  - addyosmani/agent-skills/skills/planning-and-task-breakdown#0.6.16
+  - addyosmani/agent-skills/skills/incremental-implementation#0.6.16
+  mcp: []
+includes: auto
+scripts: {}

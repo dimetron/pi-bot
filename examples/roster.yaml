@@ -1,0 +1,44 @@
+# Example roster for pibot-sync: agents and their schedules, rendered into kagent
+# AgentTemplate + Agent objects and scheduled runs.
+#
+#   bin/pibot-sync -roster examples/roster.yaml          # dry run: prints the plan
+#   bin/pibot-sync -roster examples/roster.yaml -apply
+#
+# Keep your own roster in deploy/roster.yaml (the default path; deploy/ is git-ignored).
+agents:
+  - slug: news-digest
+    displayName: News Digest
+    group: news
+    description: Morning digest of AI and cloud-native news.
+    tools: [tavily-mcp]
+    systemPrompt: |
+      You write a short morning digest of AI and cloud-native news.
+      Search the web, pick at most seven items, and give each one line and a link.
+      Stay silent when nothing is new.
+    schedules:
+      - name: weekday-morning-digest
+        displayName: Weekday morning digest
+        cron: "0 8 * * 1-5"
+        timeZone: Europe/Prague
+        paused: true
+        prompt: Write today's digest.
+
+  - slug: repo-helper
+    displayName: Repo Helper
+    group: dev
+    description: Answers questions about GitHub repositories.
+    tools: [github-mcp]
+    systemPrompt: |
+      You answer questions about GitHub repositories, issues and pull requests.
+      You are read-only: never push, merge, comment or close anything.
+
+  - slug: claude
+    displayName: Claude Code
+    group: coding-agents
+    harness: claude
+    modelConfig: claude-model-config
+    description: Coding agent on kagent's Claude Code runtime.
+    tools: [github-mcp]
+    systemPrompt: |
+      You are a coding agent. Work in the sandbox, explain what you changed, and
+      never push without being asked.

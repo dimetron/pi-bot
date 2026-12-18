@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=pi-bot
+Comment=Desktop client for the kagent agent team
+Exec=pi-bot
+Icon=pi-bot
+Categories=Utility;Network;
+StartupWMClass=pi-bot

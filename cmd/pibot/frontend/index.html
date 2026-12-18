@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>pi-bot</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/wails/runtime.js"></script>
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="drag titlebar"></div>
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-view="agents" class="active">Chats</button>
+      <button role="tab" data-view="dashboards">Dashboards</button>
+    </nav>
+    <input id="search" type="search" placeholder="Search agents" autocomplete="off" spellcheck="false">
+    <div id="groups" class="groups" role="toolbar" aria-label="Agent groups"></div>
+    <ul id="agent-list" class="agent-list" aria-label="Agents"></ul>
+    <footer class="conn">
+      <button id="profile-btn" class="profile-btn" type="button" aria-haspopup="menu" aria-expanded="false" title="kagent server">
+        <span id="conn-dot" class="conn-dot" aria-hidden="true"></span><span id="conn">Connecting…</span><span class="caret" aria-hidden="true">▴</span>
+      </button>
+      <button id="open-settings" class="ghost icon" type="button" title="Settings" aria-label="Settings">⚙</button>
+    </footer>
+  </aside>
+
+  <main>
+    <section id="view-agents" class="view active">
+      <div id="chat-layout" class="chat-layout">
+        <aside id="chats" class="chats" aria-label="Chats">
+          <div class="drag chats-header">
+            <h2>Chats</h2>
+            <button id="new-session" class="ghost small no-drag" title="Start a new chat" disabled>New chat</button>
+          </div>
+          <input id="chat-search" type="search" placeholder="Search chats" autocomplete="off" spellcheck="false" disabled>
+          <ul id="session-list" class="session-list"></ul>
+        </aside>
+        <div class="chat-main">
+          <header class="drag chat-header">
+            <button id="toggle-chats" class="ghost icon no-drag" title="Hide chats" aria-controls="chats" aria-expanded="true">☰</button>
+            <div class="who">
+              <span id="chat-avatar" class="avatar"></span>
+              <div>
+                <h1 id="chat-title">Choose an agent</h1>
+                <p id="chat-sub" class="muted"></p>
+              </div>
+            </div>
+            <button id="toggle-panel" class="ghost icon no-drag" title="Agent details" aria-controls="agent-panel" aria-expanded="false" disabled><span class="info-glyph">i</span></button>
+          </header>
+          <div id="transcript" class="transcript" aria-live="polite">
+            <div class="empty">Pick an agent on the left to start.</div>
+          </div>
+          <form id="composer" class="composer">
+            <ul id="slash-menu" class="slash-menu" role="listbox" aria-label="Commands" hidden></ul>
+            <textarea id="input" rows="1" placeholder="Message" role="combobox" aria-controls="slash-menu" aria-autocomplete="list" aria-expanded="false" disabled></textarea>
+            <button id="send" type="submit" disabled>Send</button>
+            <button id="stop" type="button" class="danger" hidden>Stop</button>
+          </form>
+        </div>
+        <aside id="agent-panel" class="agent-panel" aria-label="Agent details" hidden>
+          <button id="close-panel" class="ghost icon panel-close" type="button" title="Close" aria-label="Close agent details">×</button>
+          <div class="panel-head">
+            <span id="panel-avatar" class="avatar big"></span>
+            <h2 id="panel-name"></h2>
+            <p id="panel-desc" class="muted"></p>
+            <nav class="panel-tabs" role="tablist">
+              <button role="tab" data-tab="activity" class="active">Activity</button>
+              <button role="tab" data-tab="schedules">Schedules <span id="schedules-count" class="tab-count" hidden></span></button>
+              <button role="tab" data-tab="library">Library</button>
+            </nav>
+          </div>
+          <div id="panel-activity" class="panel-body"></div>
+          <div id="panel-schedules" class="panel-body" hidden></div>
+          <div id="panel-library" class="panel-body" hidden>
+            <div class="chips" role="toolbar" aria-label="Library filter">
+              <button data-kind="" class="active">All</button>
+              <button data-kind="link">Links</button>
+              <button data-kind="file">Files</button>
+              <button data-kind="media">Media</button>
+            </div>
+            <div id="library-list"></div>
+          </div>
+        </aside>
+        <aside id="screen-pane" class="screen-pane" aria-label="Agent computer screen" hidden>
+          <div id="screen-divider" class="screen-divider" role="separator" aria-orientation="vertical" aria-label="Resize the screen" tabindex="0" title="Drag to resize · double-click for half"></div>
+          <header class="drag screen-bar">
+            <span id="screen-status" class="screen-status">Connecting…</span>
+            <div id="screen-mode" class="screen-mode no-drag" role="group" aria-label="View">
+              <button type="button" data-mode="screen" aria-pressed="true">Screen</button>
+              <button type="button" data-mode="terminal" aria-pressed="false" title="A shell on the agent computer">Terminal</button>
+            </div>
+            <span class="spacer"></span>
+            <button id="screen-control" class="small no-drag" type="button" aria-pressed="false" disabled>Take control</button>
+            <button id="screen-signins" class="ghost icon no-drag" type="button" title="Sync sign-ins: copy the sites picked in Settings from Chrome" aria-label="Sync sign-ins">↻</button>
+            <button id="screen-fill" class="ghost icon no-drag" type="button" aria-pressed="false" title="Fill the window">⤢</button>
+            <button id="screen-popout" class="ghost icon no-drag" type="button" title="Pop out into its own window" aria-label="Pop out">⧉</button>
+            <button id="screen-browser" class="ghost icon no-drag" type="button" title="Open in your browser" aria-label="Open in browser">↗</button>
+            <button id="screen-close" class="ghost icon no-drag" type="button" title="Close the screen" aria-label="Close the screen">×</button>
+          </header>
+          <div id="screen-stage" class="screen-stage">
+            <canvas id="screen-canvas" tabindex="0" aria-label="Agent computer screen"></canvas>
+            <div id="screen-msg" class="screen-msg" role="alert" hidden><span></span> <button class="small" type="button">Retry</button></div>
+            <div id="terminal-host" class="terminal-host" hidden></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="view-dashboards" class="view">
+      <header class="drag page-header">
+        <h1>Dashboards</h1>
+        <nav id="dash-tabs" class="dash-tabs no-drag" role="tablist" aria-label="Dashboard pages">
+          <button role="tab" data-page="substrate">Substrate</button>
+          <button role="tab" data-page="tools">Tools</button>
+          <button role="tab" data-page="cluster">Cluster</button>
+          <button role="tab" data-page="egress">Egress</button>
+        </nav>
+      </header>
+      <div id="dash-body" class="page-body dash-body"></div>
+    </section>
+  </main>
+</body>
+</html>

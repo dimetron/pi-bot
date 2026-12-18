@@ -1,0 +1,22 @@
+# Private, never push: exports with personal data, the owner's roster and
+# cluster manifests, deployment notes (AGENTS.md §2).
+backup/
+deploy/
+AGENTS.local.md
+TODO.md
+
+bin/
+tmp/
+.DS_Store
+cmd/pibot/rsrc_windows_*.syso
+
+# APM dependencies
+apm_modules/
+.apm-local/
+# Skills deployed by `make skills` from apm.yml + apm.lock.yaml (.claude/ is ignored globally).
+.agents/skills/
+.codex/agents/
+.claude/
+# Git worktrees for parallel agent sessions (AGENTS.md §7).
+.worktrees/
+build/

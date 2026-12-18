@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>pi-bot Settings</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/wails/runtime.js"></script>
+  <script type="module" src="/settings.js"></script>
+</head>
+<body class="settings-page">
+  <main class="settings">
+    <h1>Settings</h1>
+    <section class="appearance" aria-labelledby="appearance-title">
+      <h2 id="appearance-title">Appearance</h2>
+      <div id="theme-choice" class="segmented" role="radiogroup" aria-labelledby="appearance-title">
+        <button type="button" role="radio" data-theme-value="system">System</button>
+        <button type="button" role="radio" data-theme-value="light">Light</button>
+        <button type="button" role="radio" data-theme-value="dark">Dark</button>
+      </div>
+      <p class="muted hint">Applies at once. On macOS the window's title-bar area follows a new choice after pi-bot restarts.</p>
+    </section>
+    <section class="profiles" aria-labelledby="profiles-title">
+      <h2 id="profiles-title">kagent servers</h2>
+      <p class="muted hint">Each profile is a kagent UI address on your tailnet (pi-bot calls its gRPC-Web API under
+        <code>/api</code>), optionally through a proxy. Switch between them from the selector at the bottom left of the main window.</p>
+      <p id="source-note" class="muted hint"></p>
+      <ul id="profile-list" class="profile-list" aria-label="Profiles"></ul>
+      <form id="settings-form" class="profile-form" novalidate>
+        <h3 id="profile-form-title">Add a profile</h3>
+        <label for="profile-name">Name</label>
+        <input id="profile-name" type="text" maxlength="40" placeholder="Green" autocomplete="off" spellcheck="false" required>
+        <label for="kagent-url">kagent URL</label>
+        <input id="kagent-url" type="url" placeholder="https://kagent.&lt;tailnet&gt;.ts.net" autocomplete="off" spellcheck="false" required>
+        <p class="muted hint">The SSH tunnel to the controller is <code>http://127.0.0.1:18083</code>.</p>
+        <label for="proxy-mode">Proxy</label>
+        <select id="proxy-mode">
+          <option value="none">None (connect directly)</option>
+          <option value="system">System (HTTPS_PROXY from the environment)</option>
+          <option value="custom">Custom</option>
+          <option value="ssh">SSH (via ssh -D)</option>
+        </select>
+        <input id="proxy-url" type="text" placeholder="socks5://127.0.0.1:1080" autocomplete="off" spellcheck="false" aria-label="Proxy URL" hidden>
+        <p id="proxy-hint" class="muted hint" hidden><code>http://</code>, <code>https://</code> or <code>socks5://host:port</code>, optionally
+          with <code>user:password@</code>. For example <code>ssh -D 1080 k3s</code> gives <code>socks5://127.0.0.1:1080</code>.
+          <span id="proxy-pw-note"></span></p>
+        <p id="proxy-ssh-hint" class="muted hint" hidden>An SSH host such as <code>k3s</code> (from <code>~/.ssh/config</code>) or
+          <code>user@host:port</code>. pi-bot runs <code>ssh -N -D</code> to it while the profile is in use and stops it when you switch
+          away or quit. It uses your keys and ssh-agent; login must work without a password prompt. The tunnel listens on 127.0.0.1 only.</p>
+        <p id="proxy-warn" class="hint warn-note" hidden>With an <code>http://</code> kagent URL the proxy sees every request and reply in full.</p>
+        <p id="result" class="result" role="status" aria-live="polite"></p>
+        <div class="actions">
+          <button id="cancel-edit" type="button" class="ghost" hidden>Cancel</button>
+          <span class="spacer"></span>
+          <button id="test" type="button" class="ghost">Test connection</button>
+          <button id="save" type="submit">Add</button>
+        </div>
+      </form>
+    </section>
+    <form id="computer-form" class="computer-settings" novalidate>
+      <h2>Agent computer</h2>
+      <p class="muted hint">The shared desktop the coding agents drive (mcp-desktop). Open its screen viewer
+        from an agent's panel or the tray to watch or take control.</p>
+      <label for="computer-url">Viewer URL</label>
+      <input id="computer-url" type="url" autocomplete="off" spellcheck="false">
+      <label for="computer-token">Token</label>
+      <input id="computer-token" type="password" autocomplete="off" spellcheck="false">
+      <p class="muted hint">From <code>kubectl -n kagent get secret mcp-desktop-auth -o jsonpath='{.data.token}' | base64 -d</code>.
+        Stored only in the settings file below; it goes in the viewer link's #fragment, which the browser never sends.</p>
+      <p id="computer-result" class="result" role="status" aria-live="polite"></p>
+      <div class="actions">
+        <span class="spacer"></span>
+        <button id="computer-open" type="button" class="ghost">Open screen</button>
+        <button id="computer-save" type="submit">Save</button>
+      </div>
+    </form>
+    <form id="signins-form" class="computer-settings" novalidate>
+      <h2>Sign-ins</h2>
+      <p class="muted hint">Copy the cookies of sites you pick from your Mac's Chrome into the agent computer's
+        browser, so agents open them signed in as you. Passwords aren't shared; cookie values stay in pi-bot's Go
+        process and the agent computer.</p>
+      <p id="signins-unsupported" class="muted hint" hidden></p>
+      <div id="signins-body">
+        <label for="signins-profile">Chrome profile</label>
+        <select id="signins-profile"></select>
+        <label for="signins-filter" class="signins-sites-label">Sites</label>
+        <input id="signins-filter" type="search" placeholder="Filter sites" autocomplete="off" spellcheck="false">
+        <ul id="signins-sites" class="signins-sites" aria-label="Sites"></ul>
+        <p class="hint warn-note">Every agent that uses the agent computer, and anyone with its link, acts as you on these sites.</p>
+        <label class="signins-auto"><input id="signins-auto" type="checkbox" class="switch"> Sync when the computer starts fresh</label>
+        <p id="signins-result" class="result" role="status" aria-live="polite"></p>
+        <div class="actions">
+          <button id="signins-remove" type="button" class="ghost">Remove from agent computer</button>
+          <span class="spacer"></span>
+          <button id="signins-save" type="submit" class="ghost">Save</button>
+          <button id="signins-sync" type="button">Sync now</button>
+        </div>
+      </div>
+    </form>
+    <form id="langfuse-form" class="computer-settings" novalidate>
+      <h2>Langfuse</h2>
+      <p class="muted hint">Where 👍 / 👎 on a chat goes, as a score on its session (the cluster already sends
+        kagent traces there). Keys are under Langfuse → Settings → API Keys.</p>
+      <label for="langfuse-host">Host</label>
+      <input id="langfuse-host" type="url" autocomplete="off" spellcheck="false">
+      <label for="langfuse-public">Public key</label>
+      <input id="langfuse-public" type="text" autocomplete="off" spellcheck="false" placeholder="pk-lf-…">
+      <label for="langfuse-secret">Secret key</label>
+      <input id="langfuse-secret" type="password" autocomplete="off" spellcheck="false">
+      <p class="muted hint">Stored only in the settings file below and sent only to this host.</p>
+      <p id="langfuse-result" class="result" role="status" aria-live="polite"></p>
+      <div class="actions">
+        <button id="langfuse-clear" type="button" class="ghost">Clear keys</button>
+        <span class="spacer"></span>
+        <button id="langfuse-test" type="button" class="ghost">Test</button>
+        <button id="langfuse-save" type="submit">Save</button>
+      </div>
+    </form>
+    <p class="muted hint path">Saved in <code id="settings-path"></code></p>
+  </main>
+</body>
+</html>
