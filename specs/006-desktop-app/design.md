@@ -223,7 +223,7 @@ Tool calls are not shown as separate messages. A run of consecutive tool calls i
 ### 3.12 Mermaid blocks and zoom toolbar
 
 - After a chat opens or a turn ends, every `pre > code.language-mermaid` under the rendered node is processed. If there are none, the 5 MB script is not loaded.
-- `/vendor/mermaid.min.js` (mermaid 12.2.0, MIT; provenance and SHA-256 in `vendor/README.md`) is loaded once, on first need, by appending a `<script>`. On load, Mermaid is initialised with `startOnLoad: false`, `securityLevel: "strict"`, theme `dark` if `prefers-color-scheme: dark` matches at that moment, else `default`. A load failure is logged (`Service.Log`) and the code blocks stay as code; the next call retries.
+- `/vendor/mermaid.min.js` (mermaid 12.4.1, MIT; provenance and SHA-256 in `vendor/README.md`) is loaded once, on first need, by appending a `<script>`. On load, Mermaid is initialised with `startOnLoad: false`, `securityLevel: "strict"`, theme `dark` if `prefers-color-scheme: dark` matches at that moment, else `default`. A load failure is logged (`Service.Log`) and the code blocks stay as code; the next call retries.
 - Each block is validated with `mermaid.parse(source, {suppressErrors: true})`. A block that does not parse or fails to render stays as code, gets class `diagram-error` and a tooltip `Diagram not rendered: <reason>`; Mermaid's scratch node `d<id>` is removed.
 - A rendered block becomes `figure.diagram` (tooltip `Mermaid diagram`) with a toolbar, the SVG, and a hidden copy of the source `pre`.
 - Toolbar, left to right: `−`, the level button, `+`, `Source`.
@@ -404,7 +404,7 @@ The frontend is plain ES modules served from the embedded directory; the HTML pa
 | `settings.html`, `settings.js` | The Settings window (section 3.17). `settings.js` has its own `api` helper and the same `non-mac` class rule. |
 | `style.css` | Shared by both pages: tokens, layout, components, dark mode. |
 | `icons/harness/*.svg`, `README.md` | Eight harness marks and their sources. |
-| `vendor/mermaid.min.js`, `README.md` | Vendored Mermaid 12.2.0. |
+| `vendor/mermaid.min.js`, `README.md` | Vendored Mermaid 12.4.1. |
 
 Service methods called by the UI, and where (contracts in [005](../005-desktop-service/design.md)):
 

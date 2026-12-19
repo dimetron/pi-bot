@@ -1,7 +1,7 @@
 # Linux build of cmd/pibot. Wails v3 links GTK4 + WebKitGTK 6.0 through cgo,
 # so the binary is built inside Debian 13 (GTK >= 4.14) for the target arch.
 #   docker build --platform linux/arm64 -f build/linux/Dockerfile --output bin/linux-arm64 .
-FROM golang:1.27.3-trixie AS build
+FROM golang:1.27.5-trixie AS build
 RUN apt-get update && apt-get install -y --no-install-recommends \
       pkg-config gcc libc6-dev libgtk-4-dev libwebkitgtk-6.0-dev libx11-dev \
     && rm -rf /var/lib/apt/lists/*
