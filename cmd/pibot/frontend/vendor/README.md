@@ -4,7 +4,7 @@ Embedded with the app (`go:embed`), loaded only when needed. No npm, no build st
 
 | File | Version | Source | SHA-256 | License |
 |---|---|---|---|---|
-| `mermaid.min.js` | mermaid 12.2.0 (2026-10-13) | `dist/mermaid.min.js` from the npm tarball `mermaid-12.2.0.tgz` (registry integrity `sha512-w7nr/SFrLO7BaVTs3dQTvYSV6nYSBj0Yy9DjBhsIJtAcHqRzXSq4Pg32ujHZ/AdWsAMNEvvhbm5dt9E2tOiHzw==`) | `a8a6a6f805b074a8261a2825c86f99c8054acb3b35f50bb7e24a4f9f2c3c3b9f` | MIT |
+| `mermaid.min.js` | mermaid 12.4.1 (2026-12-01) | `dist/mermaid.min.js` from the npm tarball `mermaid-12.4.1.tgz` (registry integrity `sha512-8uCLCSeow+N6CrNzAB54lbNFipC1DOPXZeOTeSlfvJaNUohg0A9eebmJNxs4Ik/OyEDqmF2thvyCzkwkmNnTtg==`) | `9b5293fd4b93ee841010d1089147c585d2a29a7f9605070d2a0d8d3c32f90820` | MIT |
 | `ghostty-web.js`, `ghostty-web.LICENSE` | ghostty-web 0.4.0 (Coder, github.com/coder/ghostty-web) | `dist/ghostty-web.js` from `https://unpkg.com/ghostty-web@0.4.0/dist/ghostty-web.js`, the same file dimetron/pi-go vendors in `internal/webserver/static/vendor/` (checksums match). One ESM file with `ghostty-vt.wasm` inlined as a base64 data URL, so no `.wasm` is served. Used by `terminal.js` (spec 116). | `078b3fe37e4ef469d3f3d7772ee263070f8613e5a6f5ff305c85778907f45e72` | MIT |
 
 To update: download the new tarball, check its integrity against `https://registry.npmjs.org/mermaid/<version>`,
