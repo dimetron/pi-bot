@@ -1907,6 +1907,7 @@ function pauseCard(p, live) {
   }
   if (p.hint) card.append(el("p", { class: "pause-hint" }, p.hint));
   const send = el("button", { type: "button", class: "pause-send", disabled: true }, "Send");
+  send.addEventListener("click", () => submit()); // several calls or questions: nothing submits by itself
   const error = el("div", { class: "pause-error", role: "alert", hidden: true });
   const body = el("div", { class: "pause-body" });
   card.append(body, error, el("div", { class: "pause-actions" }, send));

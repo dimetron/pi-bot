@@ -3,6 +3,8 @@
 A desktop client for an agent team that runs on [kagent](https://kagent.dev/) and Agent Substrate.
 The agents stay in the cluster; pi-bot is the window, tray icon and notifications in front of them.
 
+![pi-bot: agent list, chats, a conversation and the agent panel](docs/screenshoots/pi-bot.png)
+
 - **Chat** with any agent: streamed Markdown replies, tool-call cards, thinking blocks, approvals and questions, Mermaid diagrams.
 - **Schedules** per agent: pause, resume, run now, recent runs, and a notification when a run finishes.
 - **Agent computer**: watch or drive the shared desktop an agent uses, with a terminal.
